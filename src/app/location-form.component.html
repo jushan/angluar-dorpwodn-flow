@@ -1,0 +1,28 @@
+<h3>{{ editData ? 'Edit Location' : 'Create Location' }}</h3>
+
+<label>Country</label>
+<select [(ngModel)]="country" (change)="onCountryChange()">
+  <option value="0">Select</option>
+  <option *ngFor="let c of countries" [value]="c.id">{{c.name}}</option>
+</select>
+
+<br><br>
+
+<label>State</label>
+<select [(ngModel)]="state" (change)="onStateChange()">
+  <option value="0">Select</option>
+  <option *ngFor="let s of states" [value]="s.id">{{s.name}}</option>
+</select>
+
+<br><br>
+
+<label>District</label>
+<select [(ngModel)]="district">
+  <option value="0">Select</option>
+  <option *ngFor="let d of districts" [value]="d.id">{{d.name}}</option>
+</select>
+
+<br><br>
+
+<button (click)="save()">Save</button>
+<button (click)="back.emit()">Back</button>
